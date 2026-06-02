@@ -1,0 +1,384 @@
+{% extends 'base.html' %}
+
+{% block title %}Cookie Policy — CyberGuard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .policy-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        background: #f4f7f6;
+        padding: 40px 20px 60px;
+    }
+
+    .policy-container {
+        max-width: 860px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 50px 60px;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.8;
+    }
+
+    .policy-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 30px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .policy-header .shield-icon {
+        font-size: 3em;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .policy-header h1 {
+        font-size: 2em;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+    }
+
+    .policy-header .last-updated {
+        font-size: 13px;
+        color: #999;
+    }
+
+    .policy-section {
+        margin-bottom: 36px;
+    }
+
+    .policy-section h2 {
+        font-size: 1.15em;
+        font-weight: 700;
+        color: #4a3f8f;
+        margin-bottom: 12px;
+        padding-left: 12px;
+        border-left: 4px solid #667eea;
+    }
+
+    .policy-section p {
+        margin-bottom: 10px;
+        color: #555;
+    }
+
+    .policy-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0;
+    }
+
+    .policy-section ul li {
+        padding: 8px 12px 8px 36px;
+        position: relative;
+        color: #555;
+        border-radius: 6px;
+        margin-bottom: 4px;
+        background: #fafafa;
+    }
+
+    .policy-section ul li::before {
+        content: "🍪";
+        position: absolute;
+        left: 10px;
+        top: 8px;
+        font-size: 14px;
+    }
+
+    /* Cookie type table */
+    .cookie-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+        font-size: 14px;
+    }
+
+    .cookie-table thead tr {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .cookie-table thead th {
+        padding: 12px 16px;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .cookie-table thead th:first-child { border-radius: 8px 0 0 0; }
+    .cookie-table thead th:last-child  { border-radius: 0 8px 0 0; }
+
+    .cookie-table tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        transition: background 0.15s;
+    }
+
+    .cookie-table tbody tr:hover { background: #f8f6ff; }
+
+    .cookie-table tbody td {
+        padding: 11px 16px;
+        color: #555;
+        vertical-align: top;
+    }
+
+    .cookie-table tbody td:first-child {
+        font-weight: 600;
+        color: #4a3f8f;
+        white-space: nowrap;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .badge-required  { background: #e8f5e9; color: #2e7d32; }
+    .badge-security  { background: #e3f2fd; color: #1565c0; }
+    .badge-analytics { background: #fff3e0; color: #e65100; }
+
+    .highlight-box {
+        background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 100%);
+        border: 1px solid #d0c8f0;
+        border-radius: 10px;
+        padding: 18px 22px;
+        margin: 16px 0;
+        color: #4a3f8f;
+        font-size: 14px;
+    }
+
+    .highlight-box strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 15px;
+    }
+
+    .contact-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px 24px;
+        margin-top: 14px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .contact-box a {
+        color: #667eea;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .contact-box a:hover { text-decoration: underline; }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 11px 28px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: opacity 0.2s;
+    }
+
+    .back-btn:hover { opacity: 0.88; }
+
+    @media (max-width: 640px) {
+        .policy-container { padding: 30px 22px; }
+        .cookie-table { font-size: 13px; }
+        .cookie-table thead th, .cookie-table tbody td { padding: 9px 10px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="policy-wrapper">
+    <div class="policy-container">
+
+        <!-- Header -->
+        <div class="policy-header">
+            <span class="shield-icon">🛡️</span>
+            <h1>Cookie Policy</h1>
+            <p class="last-updated">Last updated: 24 March 2026 &nbsp;·&nbsp; Effective immediately</p>
+        </div>
+
+        <!-- 1. Introduction -->
+        <div class="policy-section">
+            <h2>1. Introduction</h2>
+            <p>
+                CyberGuard ("we", "us", or "our") uses cookies and similar technologies to operate and
+                secure our platform. This Cookie Policy explains what cookies we use, why we use them,
+                and what choices you have. It should be read alongside our Privacy Policy.
+            </p>
+            <p>
+                By creating an account and ticking the consent checkbox during sign-up, you agree to
+                the use of cookies as described in this policy.
+            </p>
+        </div>
+
+        <!-- 2. What are cookies -->
+        <div class="policy-section">
+            <h2>2. What Are Cookies?</h2>
+            <p>
+                Cookies are small text files placed on your device by a web server when you visit a
+                website. They allow the site to remember information about your visit — such as your
+                login session — so you don't have to re-enter details on every page.
+            </p>
+            <p>
+                We also use <strong>server-side session data</strong> stored in our database, referenced
+                by a session cookie on your browser. No personal data is stored directly inside the
+                cookie itself.
+            </p>
+        </div>
+
+        <!-- 3. Cookies we use -->
+        <div class="policy-section">
+            <h2>3. Cookies We Use</h2>
+            <p>The table below lists every cookie set by CyberGuard and its purpose.</p>
+
+            <table class="cookie-table">
+                <thead>
+                    <tr>
+                        <th>Cookie Name</th>
+                        <th>Type</th>
+                        <th>Duration</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>sessionid</td>
+                        <td><span class="badge badge-required">Essential</span></td>
+                        <td>14 days</td>
+                        <td>
+                            Maintains your authenticated login session. Without this cookie the
+                            platform cannot identify you between page loads. Set by Django's
+                            <code>SessionMiddleware</code>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>csrftoken</td>
+                        <td><span class="badge badge-security">Security</span></td>
+                        <td>1 year</td>
+                        <td>
+                            Cross-Site Request Forgery (CSRF) protection token. Included in every
+                            form submission to verify the request originates from CyberGuard and not
+                            a malicious third-party site. Set by Django's
+                            <code>CsrfViewMiddleware</code>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>messages</td>
+                        <td><span class="badge badge-required">Essential</span></td>
+                        <td>Session</td>
+                        <td>
+                            Stores one-time notification messages (e.g. "Passwords do not match")
+                            across a single redirect. Cleared immediately after display.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box" style="margin-top: 20px;">
+                <strong>🔒 No third-party tracking cookies</strong>
+                CyberGuard does <em>not</em> use advertising, analytics, or social-media tracking
+                cookies. We do not share cookie data with any third party for marketing purposes.
+            </div>
+        </div>
+
+        <!-- 4. How we use session data -->
+        <div class="policy-section">
+            <h2>4. How We Use Session Data</h2>
+            <p>The session referenced by your <code>sessionid</code> cookie stores:</p>
+            <ul>
+                <li>Your authentication state (whether you are logged in)</li>
+                <li>A temporary encrypted chat key used to decrypt your conversation history</li>
+                <li>One-time verification codes during sign-up and login (stored for 15 minutes)</li>
+                <li>Pending sign-up information during the email-verification step</li>
+            </ul>
+            <p>
+                Session data is stored server-side in our database. The cookie on your device contains
+                only a random session identifier — never your password, email, or chat content.
+            </p>
+            <div class="highlight-box">
+                <strong>⏱️ Session lifetime</strong>
+                Your session remains active for <strong>14 days</strong> from your last login, even
+                if you close the browser. After 14 days of inactivity you will be asked to log in again.
+            </div>
+        </div>
+
+        <!-- 5. Security of cookies -->
+        <div class="policy-section">
+            <h2>5. Security of Cookies</h2>
+            <p>We apply the following protections to all cookies we set:</p>
+            <ul>
+                <li><strong>HttpOnly flag</strong> — cookies cannot be accessed by JavaScript, reducing XSS risk</li>
+                <li><strong>SameSite policy</strong> — cookies are not sent on cross-site requests, mitigating CSRF attacks</li>
+                <li><strong>Secure flag (production)</strong> — cookies are transmitted only over HTTPS in production deployments</li>
+                <li><strong>No sensitive data in cookies</strong> — all sensitive data is stored server-side; the cookie holds only a random identifier</li>
+            </ul>
+        </div>
+
+        <!-- 6. Your choices -->
+        <div class="policy-section">
+            <h2>6. Your Choices &amp; Cookie Control</h2>
+            <p>
+                Because all cookies we set are <strong>strictly necessary</strong> for the platform to
+                function (authentication, security), you cannot opt out of them while using CyberGuard.
+                Disabling cookies in your browser will prevent you from logging in.
+            </p>
+            <p>
+                You can manage or delete cookies at any time through your browser settings:
+            </p>
+            <ul>
+                <li>Chrome: Settings → Privacy and security → Cookies and other site data</li>
+                <li>Firefox: Settings → Privacy &amp; Security → Cookies and Site Data</li>
+                <li>Safari: Preferences → Privacy → Manage Website Data</li>
+                <li>Edge: Settings → Cookies and site permissions → Cookies and site data</li>
+            </ul>
+            <p>
+                Deleting your cookies will log you out of CyberGuard and clear your active session.
+            </p>
+        </div>
+
+        <!-- 7. Changes to this policy -->
+        <div class="policy-section">
+            <h2>7. Changes to This Policy</h2>
+            <p>
+                We may update this Cookie Policy from time to time to reflect changes in technology,
+                legislation, or our services. When we do, we will revise the "Last updated" date at
+                the top of this page. Continued use of CyberGuard after changes are posted constitutes
+                your acceptance of the revised policy.
+            </p>
+        </div>
+
+        <!-- 8. Contact -->
+        <div class="policy-section">
+            <h2>8. Contact Us</h2>
+            <p>If you have any questions about this Cookie Policy, please contact us:</p>
+            <div class="contact-box">
+                <strong>CyberGuard Support Team</strong><br>
+                University of Surrey — CPUWA Project<br>
+                Email: <a href="{% url 'support' %}">Contact via Help &amp; Support page</a>
+            </div>
+        </div>
+
+        <!-- Back button -->
+        <div style="text-align: center;">
+            <a href="{% url 'sign-up' %}" class="back-btn">← Go Back</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

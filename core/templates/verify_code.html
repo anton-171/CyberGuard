@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Your Identity - CyberGuard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .verify-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        background: #f4f7f6; /* Matches your body background */
+    }
+
+    .verify-card {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    .verify-card h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 1.8em;
+    }
+
+    .verify-card p.subtitle {
+        color: #666;
+        margin-bottom: 25px;
+        font-size: 0.95em;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #444;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e1e1e1;
+        border-radius: 8px;
+        font-size: 1.1em;
+        letter-spacing: 2px; /* Spacing for the code */
+        text-align: center;
+        transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+
+    .btn-verify {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-verify:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+    }
+
+    .messages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    .error-msg {
+        background: #fff5f5;
+        color: #ff5e5e;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ff5e5e;
+        font-size: 0.9em;
+    }
+
+    .resend-link {
+        display: block;
+        margin-top: 20px;
+        color: #764ba2;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 500;
+    }
+
+    .resend-link:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="verify-container">
+    <div class="verify-card">
+        <h1>🔐 Verify Code</h1>
+        <p class="subtitle">Please enter the security code sent to your email.</p>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="error-msg">⚠️ {{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="code">Verification Code</label>
+                <input type="text" name="code" id="code" placeholder="000000" maxlength="6" required autofocus>
+            </div>
+            
+            <button type="submit" class="btn-verify">Confirm & Unlock</button>
+        </form>
+
+        <a href="javascript:void(0);" id="resend-link" class="resend-link">Didn't receive a code? Resend</a>
+            <script>
+                document.getElementById('resend-link').addEventListener('click', function(e) {
+                    const link = this;
+                    const originalText = link.innerText;
+
+                    link.innerText = "Checking...";
+                    link.style.pointerEvents = "none";
+
+                    fetch("{% url 'resend_code' %}", {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': '{{ csrf_token }}',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                    .then(async response => {
+                        const data = await response.json(); // Read the JSON message from Python
+                        
+                        if (response.ok) {
+                            link.innerText = "Successfully sent!";
+                            link.style.color = "#28a745";
+                            setTimeout(() => {
+                                link.innerText = originalText;
+                                link.style.color = "";
+                                link.style.pointerEvents = "auto";
+                            }, 5000);
+                        } else {
+                            // Display the specific error message (like "Wait 45s")
+                            link.innerText = data.message || "Error occurred";
+                            link.style.color = "#ff5e5e";
+                            
+                            setTimeout(() => {
+                                link.innerText = originalText;
+                                link.style.color = "";
+                                link.style.pointerEvents = "auto";
+                            }, 3000);
+                        }
+                    })
+                    .catch(error => {
+                        link.innerText = "Network error";
+                        link.style.pointerEvents = "auto";
+                    });
+                });
+            </script>
+    </div>
+</div>
+{% endblock %}

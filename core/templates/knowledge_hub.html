@@ -1,0 +1,354 @@
+{% extends 'base.html' %}
+
+{% block title %}Knowledge Hub - CyberGuard{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* --- NEW GRID LAYOUT --- */
+    .hub-container {
+        display: grid;
+        grid-template-columns: 280px 1fr 280px;
+        gap: 25px;
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 20px;
+        align-items: start;
+    }
+
+    /* --- NEWS SIDEBAR STYLES --- */
+    .news-sidebar {
+        background: #ffffff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        max-height: 90vh;
+        overflow-y: auto;
+        position: sticky;
+        top: 20px;
+        border: 1px solid #eee;
+    }
+
+    .news-sidebar h2 {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .news-item {
+        margin-bottom: 18px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    .news-item:last-child { border-bottom: none; }
+
+    .news-item a {
+        text-decoration: none;
+        color: #2d3748;
+        font-weight: 600;
+        font-size: 0.95em;
+        display: block;
+        line-height: 1.5;
+        margin-bottom: 6px;
+        transition: color 0.2s;
+    }
+
+    .news-item a:hover { color: #667eea; }
+
+    .news-date {
+        font-size: 0.8em;
+        color: #a0aec0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .loader {
+        text-align: center;
+        color: #718096;
+        font-style: italic;
+        padding: 40px 10px;
+    }
+
+    /* --- ORIGINAL CENTER STYLES (Preserved) --- */
+    .hub-header { text-align: center; margin-bottom: 30px; }
+    .hub-header h1 { color: #667eea; font-size: 2.5em; margin-bottom: 15px; }
+    .hub-header p { color: #555; font-size: 1.2em; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid #e0e0e0; padding-bottom: 15px; }
+    .tab-link { background-color: #f4f7f6; color: #555; border: 2px solid #e0e0e0; border-radius: 8px; padding: 12px 20px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.2s ease; flex-grow: 1; text-align: center; }
+    .tab-link:hover { background-color: #e2e8e4; }
+    .tab-link.active { background-color: #667eea; color: white; border-color: #667eea; box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3); }
+    .tab-content { display: none; animation: fadeIn 0.4s ease-in-out; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .scam-card { background: #f8f9fa; border-radius: 15px; padding: 30px; margin-bottom: 30px; border-left: 6px solid #ff6b6b; transition: transform 0.2s; }
+    .scam-card:hover { transform: translateX(5px); }
+    .scam-card.bank { border-left-color: #4facfe; }
+    .scam-card.tech { border-left-color: #f7b733; }
+    .scam-card.gov { border-left-color: #8e44ad; } 
+    .scam-card.whatsapp { border-left-color: #25D366; }
+    .scam-card.cyberguard { border-left-color: #1565C0; }
+
+    .scam-title { font-size: 1.6em; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .scam-example { background: white; padding: 15px; border-radius: 8px; font-style: italic; color: #666; margin-bottom: 20px; border: 1px solid #ddd; }
+    .scam-text { font-size: 1.15em; line-height: 1.7; color: #444; margin-bottom: 15px; }
+    .red-flag { color: #d32f2f; font-weight: bold; }
+    .scam-list { font-size: 1.15em; color: #444; margin-bottom: 20px; line-height: 1.6; padding-left: 20px; }
+    .scam-list li { margin-bottom: 10px; }
+    
+    .golden-rule { background: #e3f2fd; padding: 15px 20px; border-radius: 8px; color: #0d47a1; font-weight: bold; font-size: 1.15em; display: flex; align-items: center; gap: 10px; }
+    .try-it-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: background 0.3s; border: none; cursor: pointer; font-size: 1.05em; }
+    .try-it-btn:hover { background: #5a6fd6; }
+
+    .section-title { font-size: 1.8em; color: #333; margin: 40px 0 20px 0; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
+    .glossary-card { background: #fff; padding: 20px; border-radius: 12px; border-top: 4px solid #f7b733; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .glossary-card h3 { color: #1565C0; margin-top: 0; margin-bottom: 10px; font-size: 1.3em; }
+    .glossary-card p { color: #555; font-size: 1.1em; line-height: 1.5; margin: 0; }
+
+    .fridge-checklist { background: #fff; border: 4px dashed #667eea; padding: 30px; border-radius: 15px; margin-top: 40px; position: relative; box-shadow: 0 8px 15px rgba(0,0,0,0.05); }
+    .checklist-title { font-size: 1.8em; color: #333; text-align: center; margin-bottom: 20px; font-weight: bold; }
+    .checklist-items { list-style: none; padding: 0; font-size: 1.2em; line-height: 1.8; color: #444; }
+    .checklist-items li { margin-bottom: 15px; padding-left: 35px; position: relative; font-weight: 500; }
+    .checklist-items li::before { content: "☑"; color: #2ecc71; position: absolute; left: 0; font-size: 1.5em; top: -5px; }
+    .print-btn { background: #e3f2fd; color: #1565C0; border: 2px solid #bbdefb; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1.1em; display: block; margin: 20px auto 0 auto; transition: background 0.2s; }
+    .print-btn:hover { background: #bbdefb; }
+
+    .quiz-banner { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 30px; border-radius: 15px; text-align: center; margin-top: 50px; box-shadow: 0 10px 20px rgba(102,126,234,0.3); }
+    .quiz-banner h2 { font-size: 2em; margin-bottom: 15px; }
+    .quiz-banner p { font-size: 1.2em; margin-bottom: 25px; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .quiz-btn { background: white; color: #764ba2; padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.2em; display: inline-block; transition: transform 0.2s, box-shadow 0.2s; }
+    .quiz-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+    .content-card { max-height: 90vh; overflow-y: auto; padding-right: 15px; }
+
+    /* Responsive Stack */
+    @media (max-width: 1200px) {
+        .hub-container { grid-template-columns: 1fr; }
+        .news-sidebar { position: static; max-height: none; margin-bottom: 20px; }
+    }
+
+    @media print {
+        body * { visibility: hidden; }
+        #printable-checklist, #printable-checklist * { visibility: visible; }
+        #printable-checklist { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid black; box-shadow: none; }
+        .no-print { display: none !important; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hub-container">
+
+    <aside class="news-sidebar no-print">
+        <h2 style="color: #e53e3e;">⚠️ Cyber Attacks</h2>
+        <div id="attacks-news-container">
+            <div class="loader">Scanning latest threats...</div>
+        </div>
+    </aside>
+
+    <div class="content-card">
+        <div class="hub-header no-print">
+            <h1>📚 Security Knowledge Hub</h1>
+            <p>You don't need to be a computer expert to stay safe online. Explore the tabs below to learn about the latest scams.</p>
+        </div>
+
+        <div class="tab-buttons no-print">
+            <button class="tab-link active" onclick="openTab(event, 'gov')">🏛️ Fake Official Alerts</button>
+            <button class="tab-link" onclick="openTab(event, 'whatsapp')">💬 "Hi Mum" Texts</button>
+            <button class="tab-link" onclick="openTab(event, 'delivery')">📦 Missed Delivery</button>
+            <button class="tab-link" onclick="openTab(event, 'bank')">🏦 Locked Bank</button>
+            <button class="tab-link" onclick="openTab(event, 'tech')">💻 Tech Support</button>
+            <button class="tab-link" onclick="openTab(event, 'how-it-works')">⚙️ How CyberGuard Works</button>
+        </div>
+
+        <div id="gov" class="tab-content" style="display: block;">
+            <div class="scam-card gov">
+                <h2 class="scam-title">🏛️ The "TV Licence & HMRC" Scam</h2>
+                <div class="scam-example">"TV Licensing: Your Direct Debit has failed. To avoid a £1,000 fine, please update your payment details immediately at: http://tv-licence-update-uk.com"</div>
+                <p class="scam-text"><strong>The Trick:</strong> Scammers impersonate trusted UK organisations like TV Licensing, HMRC, or the DVLA to panic you into handing over your bank details.</p>
+                <ul class="scam-list">
+                    <li><span class="red-flag">Red Flag:</span> The message threatens you with a massive fine or urgent legal action if you don't click the link immediately.</li>
+                </ul>
+                <div class="golden-rule">⭐ Golden Rule: Official bodies like HMRC and TV Licensing will NEVER text or email you a link asking for bank details.</div>
+                <button onclick="testScam('TV Licensing: Your Direct Debit has failed. To avoid a £1,000 fine, please update your payment details immediately at: http://tv-licence-update-uk.com\n\nAnalyse this if its a scam or not')" class="try-it-btn">Try scanning a TV Licence text ➔</button>
+            </div>
+        </div>
+
+        <div id="whatsapp" class="tab-content">
+            <div class="scam-card whatsapp">
+                <h2 class="scam-title">💬 The WhatsApp "Hi Mum/Dad" Scam</h2>
+                <div class="scam-example">"Hi Mum, I dropped my phone in the toilet, this is my temporary number. Can you please pay this urgent bill for me? I'm locked out of my bank."</div>
+                <p class="scam-text"><strong>The Trick:</strong> Scammers send messages to random numbers hoping a parent will answer. Once you believe it's your child, they invent a desperate excuse for why they need you to transfer money to a "friend's" account immediately.</p>
+                <ul class="scam-list">
+                    <li><span class="red-flag">Red Flag:</span> They are texting from a number you do not recognise.</li>
+                    <li><span class="red-flag">Red Flag:</span> They refuse to answer a voice call because their "speaker is broken" or "signal is bad."</li>
+                </ul>
+                <div class="golden-rule">⭐ Golden Rule: If a family member asks for money from a new number, CALL their old, original number to check if it is really them.</div>
+                <button onclick="testScam('Hi Mum, I dropped my phone in the toilet, this is my temporary number. Can you please pay this urgent bill for me? I am locked out of my bank.')" class="try-it-btn">Try scanning a WhatsApp text ➔</button>
+            </div>
+        </div>
+
+        <div id="delivery" class="tab-content">
+            <div class="scam-card">
+                <h2 class="scam-title">📦 The "Missed Delivery" Text</h2>
+                <div class="scam-example">"URGENT: Royal Mail tried to deliver your parcel today. Please pay a £1.99 shipping fee to reschedule here: http://royal-mail-update-tracker.com"</div>
+                <p class="scam-text"><strong>The Trick:</strong> They ask for a tiny payment for a "redelivery fee." They don't want the £1.99; they want to steal the credit card number you type into their fake website!</p>
+                <div class="golden-rule">⭐ Golden Rule: Never click links in unexpected text messages. Go directly to the official delivery website.</div>
+                <button onclick="testScam('URGENT: Royal Mail tried to deliver your parcel today. Please pay a £1.99 shipping fee to reschedule here: http://royal-mail-update-tracker.com')" class="try-it-btn">Try scanning a delivery text ➔</button>
+            </div>
+        </div>
+
+        <div id="bank" class="tab-content">
+            <div class="scam-card bank">
+                <h2 class="scam-title">🏦 The "Locked Bank Account"</h2>
+                <div class="scam-example">"SECURITY ALERT: We have detected suspicious activity on your account. Your card has been locked. Click here to verify your identity immediately."</div>
+                <p class="scam-text"><strong>The Trick:</strong> This scam relies on fear. A fake text or phone call from the "fraud department" asks you to move your money to a "safe account" or asks for your PIN number.</p>
+                <div class="golden-rule">⭐ Golden Rule: Your bank will NEVER ask for your PIN or ask you to move money. Call the number on the back of your card.</div>
+                <button onclick="testScam('SECURITY ALERT: We have detected suspicious activity on your account. Your card has been locked. Click here to verify your identity immediately.\n\nAnalyse if this is a scam or not')" class="try-it-btn">Try scanning a bank text ➔</button>
+            </div>
+        </div>
+
+        <div id="tech" class="tab-content">
+            <div class="scam-card tech">
+                <h2 class="scam-title">💻 The "Loud Computer Warning"</h2>
+                <div class="scam-example">(A loud, flashing red screen appears) "WARNING! Your computer is infected with a virus! Call Apple support immediately at 0800-123-4567."</div>
+                <p class="scam-text"><strong>The Trick:</strong> A flashing warning on your screen includes a fake phone number. If you call, the "technician" asks you to pay hundreds of pounds to "fix" a virus you don't actually have.</p>
+                <div class="golden-rule">⭐ Golden Rule: Real tech companies do not put phone numbers in error messages. Just turn your computer off and back on again!</div>
+                <button onclick="testScam('I got a flashing red popup that says: WARNING! Your computer is infected with a virus! Call Apple support immediately at 0800-123-4567.')" class="try-it-btn">Try scanning a fake pop-up ➔</button>
+            </div>
+        </div>
+
+        <div id="how-it-works" class="tab-content">
+            <div class="scam-card cyberguard">
+                <h2 class="scam-title">🛡️ Behind the Scenes of CyberGuard</h2>
+                <p class="scam-text">When you paste a suspicious message into our chat, CyberGuard acts as a digital detective, automatically using professional cybersecurity tools to investigate the threat for you.</p>
+                <ul class="scam-list">
+                    <li><strong>🔍 Domain Scanner (The Birth Certificate Check):</strong> If you give us a website link, we check exactly when it was created. Scammers usually use websites created just a few days ago!</li>
+                    <li><strong>✉️ DNS Scanner (The Email ID Check):</strong> Scammers forge emails to look like they came from "Apple" or "PayPal." Our tool checks the hidden "ID card" of the email address to prove if it is a forgery.</li>
+                    <li><strong>📸 Deepfake Analysis (The Magnifying Glass):</strong> If you upload a photo, our AI scans the visual data to look for the subtle digital mistakes that prove it is an AI-generated fake.</li>
+                </ul>
+                <div class="golden-rule" style="background: #e8f5e9; color: #2e7d32;">✅ You don't need to know how to use these tools yourself. Just paste your text into the chat, and CyberGuard will run them all automatically!</div>
+            </div>
+        </div>
+
+        <div class="no-print">
+            <h2 class="section-title">📖 The Tech Translator</h2>
+            <p style="text-align: center; color: #555; margin-bottom: 30px;">Confused by computer jargon? Here is a simple dictionary of common terms.</p>
+            <div class="glossary-grid">
+                <div class="glossary-card">
+                    <h3>Phishing</h3>
+                    <p>A scammer trying to "fish" for your passwords or bank details by sending fake emails or text messages that look real.</p>
+                </div>
+                <div class="glossary-card">
+                    <h3>URL (Link)</h3>
+                    <p>The digital address of a website (e.g., www.google.com). Clicking a bad URL can take you to a scammer's fake website.</p>
+                </div>
+                <div class="glossary-card">
+                    <h3>Malware / Virus</h3>
+                    <p>Digital poison for your computer. It is a bad program designed to spy on you, slow down your computer, or steal your files.</p>
+                </div>
+                <div class="glossary-card">
+                    <h3>Deepfake</h3>
+                    <p>A video, photo, or voice recording forged by a computer (AI) to look and sound exactly like a real person.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="printable-checklist" class="fridge-checklist">
+            <button class="print-btn no-print" onclick="window.print()">🖨️ Print this for your fridge!</button>
+            <h2 class="checklist-title">🛡️ The CyberGuard 3-Step Phone Rule</h2>
+            <ul class="checklist-items">
+                <li><strong>Step 1:</strong> If you do not recognise the phone number calling you, do not answer. Let it go to voicemail. If it is important, they will leave a message.</li>
+                <li><strong>Step 2:</strong> If someone calls claiming to be your bank, the police, or a utility company, hang up immediately. Dial the official number on the back of your card or a trusted bill to verify.</li>
+                <li><strong>Step 3:</strong> NEVER read a security code or password from a text message out loud to someone on the phone. Your real bank will never ask you to do this.</li>
+            </ul>
+        </div>
+
+        <div class="quiz-banner no-print">
+            <h2>Ready to test your skills? 🏆</h2>
+            <p>Put your new knowledge to the test! Take the CyberGuard Scam Spotter Quiz and earn your safe browsing badge.</p>
+            <a href="{% url 'quizzes' %}" class="quiz-btn">Play the Scam Spotter Quiz ➔</a>
+        </div>
+    </div>
+
+    <aside class="news-sidebar no-print">
+        <h2 style="color: #38a169;">🚀 Tech Progress</h2>
+        <div id="tech-news-container">
+            <div class="loader">Fetching advancements...</div>
+        </div>
+    </aside>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Tab switching logic
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    // Autofill scam text into chat session
+    function testScam(scamText) {
+        sessionStorage.setItem('autofill_scam', scamText);
+        window.location.href = "{% url 'index' %}";
+    }
+
+    // Live News Logic (API Key Free via RSS2JSON)
+    async function fetchCyberNews(containerId, rssUrl) {
+        const container = document.getElementById(containerId);
+        // Using RSS2JSON to parse official feeds without needing an API account
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+        try {
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+
+            if (data.status === 'ok') {
+                container.innerHTML = ''; 
+                data.items.slice(0, 8).forEach(item => {
+                    const date = new Date(item.pubDate).toLocaleDateString('en-GB', {
+                        day: 'numeric', month: 'short'
+                    });
+                    const html = `
+                        <div class="news-item">
+                            <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
+                            <div class="news-date">${date}</div>
+                        </div>
+                    `;
+                    container.innerHTML += html;
+                });
+            } else {
+                throw new Error('Feed error');
+            }
+        } catch (error) {
+            container.innerHTML = '<div class="loader">Stay tuned for updates.</div>';
+        }
+    }
+
+    // Initialize feeds on load
+    document.addEventListener('DOMContentLoaded', () => {
+        // Left: Latest Threats (The Hacker News)
+        fetchCyberNews('attacks-news-container', 'https://feeds.feedburner.com/TheHackersNews');
+        
+        // Right: Security Advancements (Wired Security Feed)
+        fetchCyberNews('tech-news-container', 'https://www.wired.com/feed/category/security/latest/rss');
+    });
+</script>
+{% endblock %}

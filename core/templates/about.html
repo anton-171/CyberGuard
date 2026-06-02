@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+
+{% block title %}About CyberGuard{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --brand-green: #28b79d;
+        --brand-dark: #0f172a;
+        --soft-bg: #f8fafc;
+        --text-slate: #475569;
+    }
+
+    html, body {
+        height: auto !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--brand-dark);
+        scroll-behavior: smooth;
+    }
+
+    .main-content-wrapper {
+        display: block;
+        width: 100%;
+        position: relative;
+    }
+
+    .hero-wrapper {
+        padding: 160px 5% 120px;
+        background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .badge {
+        background: #ccfbf1;
+        color: #115e59;
+        padding: 10px 22px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+
+    h1 {
+        font-size: clamp(48px, 7vw, 84px);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        margin: 30px 0;
+        line-height: 1.0;
+    }
+
+    .hero-p {
+        font-size: 24px;
+        color: var(--text-slate);
+        max-width: 850px;
+        margin: 0 auto 50px;
+        line-height: 1.6;
+    }
+
+    .section-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 5% 120px;
+    }
+
+    .split-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 100px;
+        align-items: flex-start;
+        margin-bottom: 180px;
+    }
+
+    .text-side {
+        flex: 1.2;
+        min-width: 350px;
+    }
+
+    .text-side h2 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 30px;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+
+    .text-side p {
+        font-size: 20px;
+        color: var(--text-slate);
+        margin-bottom: 25px;
+        line-height: 1.9;
+    }
+
+    .visual-side {
+        flex: 0.8;
+        min-width: 350px;
+        background: var(--soft-bg);
+        border-radius: 64px;
+        height: 550px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 40px 80px -20px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 100px;
+        overflow: hidden;
+    }
+
+    .mission-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 64px;
+    }
+
+    .impact-banner {
+        background: var(--brand-dark);
+        border-radius: 72px;
+        padding: 120px 80px;
+        color: white;
+        text-align: left;
+        margin-bottom: 150px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    .impact-banner h2 { 
+        color: white; 
+        font-size: 56px; 
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.0;
+    }
+
+    .impact-banner p { 
+        color: #94a3b8; 
+        font-size: 22px; 
+        margin: 0; 
+        line-height: 1.8;
+    }
+
+    .contact-card {
+        text-align: center;
+        padding: 140px 40px;
+        background: var(--soft-bg);
+        border-radius: 72px;
+        margin-bottom: 120px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .bot-btn {
+        background: var(--brand-green);
+        color: white;
+        padding: 26px 60px;
+        border-radius: 24px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 22px;
+        display: inline-block;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .bot-btn:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 50px rgba(40, 183, 157, 0.4);
+    }
+
+    @media (max-width: 1000px) {
+        .split-row { flex-direction: column; text-align: center; gap: 60px; }
+        .visual-side { width: 100%; height: 350px; position: static; order: -1; }
+        .impact-banner { grid-template-columns: 1fr; text-align: center; padding: 80px 40px; border-radius: 40px; }
+        .text-side { min-width: 100%; }
+    }
+</style>
+
+<div class="main-content-wrapper">
+    <div class="hero-wrapper">
+        <div class="hero-content">
+            <span class="badge">Founded for the elderly</span>
+            <h1>Digital defense for a <span style="color: var(--brand-green)">lifetime</span> of safety.</h1>
+            <p class="hero-p">CyberGuard is the premier security education platform specifically engineered to support, educate, and protect the elderly from the modern landscape of digital exploitation.</p>
+        </div>
+    </div>
+
+    <div class="section-container">
+        <div class="split-row">
+            <div class="text-side">
+                <h2>Our Mission & Purpose</h2>
+                <p>We believe that access to the digital world is a fundamental right, not a privilege reserved for the tech-savvy. Unfortunately, as technology moves at an exponential pace, a significant portion of our society is being left behind—making them primary targets for sophisticated cybercriminals.</p>
+                <p>CyberGuard was founded to close this generational gap. Our mission is to provide an empathetic, slow-paced, and comprehensive learning environment where the elderly can master the tools they need to stay safe. We don't just provide answers; we provide the foundational understanding necessary to navigate the internet with true independence.</p>
+                <p>Everyone deserves to feel protected. We bridge the complex gap between high-level security protocols and simple, repeatable safety habits that empower our users to shop, socialize, and explore without constant fear of being exploited.</p>
+            </div>
+            <div class="visual-side">
+                <img src="https://media.istockphoto.com/id/1473155461/photo/nurse-hands-and-senior-patient-in-empathy-safety-and-support-of-help-trust-and-healthcare.jpg?b=1&s=612x612&w=0&k=20&c=oVre7hEpmE7qXICJB1w8eh9KIKEhP2w_2AGC4wGfye0=" alt="Support and safety for elderly" class="mission-img" loading="lazy" decoding="async">
+            </div>
+        </div>
+
+        <div class="split-row" style="flex-direction: row-reverse;">
+            <div class="text-side">
+                <h2>Comprehensive Support</h2>
+                <p>Our curriculum is meticulously designed by security experts and behavioral specialists to ensure that information is not only delivered but retained. We focus on "Active Recall" through our interactive modules, simulating real-world threats in a controlled and safe environment.</p>
+                <p>Whether it is identifying the subtle signs of a Deepfake video, recognizing the psychological triggers used in Phishing emails, or mastering the complexities of Multi-Factor Authentication (MFA), CyberGuard breaks down these concepts into plain English. We remove the technical jargon and replace it with relatable, real-world metaphors.</p>
+                <p>Our platform stays updated with the latest threat intelligence. As hackers develop new methods of social engineering or financial fraud, our team develops new training modules to keep our community one step ahead of the curve.</p>
+            </div>
+            <div class="visual-side">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb95QQNm08eh0PUxl-s6E7ZK6_AI4YIvHvqQ&s" alt="Healthcare support and guidance" class="mission-img" loading="lazy" decoding="async">
+            </div>
+        </div>
+
+        <div class="impact-banner">
+            <h2>Why We Are Different</h2>
+            <p>Unlike standard corporate training, CyberGuard is built with empathy. We understand that technology can be intimidating. We aren't here to lecture; we are here to build a virtual community where no question is too small and no concern is ignored. We treat digital safety as a collaborative journey, ensuring that older users feel respected and included in the digital revolution.</p>
+        </div>
+
+        <div class="split-row">
+            <div class="text-side">
+                <h2>Long-Term Commitment</h2>
+                <p>Security is not a one-time event; it is a continuous state of awareness. That is why CyberGuard offers ongoing "Knowledge Refreshers" and long-term prevention strategies. We encourage our users to return regularly to test their skills and learn about emerging trends in cybersecurity.</p>
+                <p>We also recognize that physical security is digital security. Our guides extend into the physical realm, covering the protection of biometric data, the security of physical devices like smartphones and tablets, and the importance of securing home Wi-Fi networks. We provide a 360-degree view of safety for the modern senior citizen.</p>
+                <p>Our commitment extends beyond the screen. We aim to foster a sense of confidence that allows our users to reconnect with family, access essential banking services, and utilize healthcare portals with the peace of mind they deserve.</p>
+            </div>
+            <div class="visual-side">
+                <img src="https://images.openai.com/static-rsc-4/LTKjLED7zU6rF-RkxD0Ycy84v6Mz2s7xK3v1FVnZTYaD651qscWZ2q6sfqxUVz4OM0bHuZs7N2aKLU-OrgFL6J94e_ALRJh--7qwRR7XPd3dotZa3TVzUy3TLiFAXKjS2e8yYs-g3HkfIaP93VgP51mH_ecqBYGwgrEpyWwt-U9EZziBhqdrtRkWg0sH3Zsg?purpose=inline" class="mission-img" loading="lazy" decoding="async">
+            </div>
+        </div>
+
+        <div class="contact-card">
+            <h2 style="font-size: 56px; font-weight: 800; margin-bottom: 30px; letter-spacing: -0.04em;">Need Immediate Assistance?</h2>
+            <p style="margin-bottom: 50px; color: var(--text-slate); font-size: 24px; max-width: 800px; margin-left: auto; margin-right: auto;">Our advanced AI Support Bot is available 24 hours a day, 7 days a week to guide you through recovery steps or answer security questions.</p>
+            <a href="{% url 'index' %}" class="bot-btn">Open CyberGuard Assistant</a>
+            <div style="margin-top: 50px; padding-top: 40px; border-top: 1px solid #e2e8f0;">
+                <p style="font-weight: 800; font-size: 22px; color: var(--brand-dark); margin-bottom: 10px;">General Inquiries</p>
+                <p style="font-size: 20px; color: var(--brand-green); font-weight: 600;">ARead171@hotmail.com</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

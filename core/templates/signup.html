@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* ... (Keep your existing styles here) ... */
+
+    .signup-container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .signup-container h2 { text-align: center; color: #333; margin-bottom: 10px; }
+    .signup-container p.subtitle { text-align: center; color: #777; margin-bottom: 25px; font-size: 14px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+    }
+
+    /* Error state for mismatched passwords */
+    .form-group input.mismatch {
+        border-color: #dc3545 !important;
+        background-color: #fff8f8;
+    }
+
+    #password-message {
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+    }
+
+    .btn-signup {
+        width: 100%;
+        padding: 12px;
+        background-color: #28a745;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .btn-signup:disabled {
+        background-color: #94d3a2;
+        cursor: not-allowed;
+    }
+
+    .footer-links { text-align: center; margin-top: 20px; font-size: 14px; }
+
+    .consent-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .consent-group input[type="checkbox"] {
+        width: 16px;
+        min-width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        cursor: pointer;
+        accent-color: #28a745;
+    }
+
+    .consent-group a {
+        color: #28a745;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+    .consent-error {
+        font-size: 12px;
+        color: #dc3545;
+        margin-top: -14px;
+        margin-bottom: 14px;
+        display: none;
+    }
+</style>
+
+<div class="signup-container">
+    <h2>Create an Account</h2>
+    <p class="subtitle">Join us today! It only takes a minute.</p>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p style="background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; text-align: center;">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST" id="signup-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" name="email" id="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" name="confirm_password" id="confirm_password" placeholder="Repeat your password" required>
+            <span id="password-message"></span>
+        </div>
+
+        <div class="consent-group">
+            <input type="checkbox" name="cookie_consent" id="cookie_consent">
+            <label for="cookie_consent">
+                I agree to the <a href="{% url 'cookie_policy' %}">Cookie Policy</a> and consent to the use of cookies to improve my experience on this platform.
+            </label>
+        </div>
+        <p class="consent-error" id="consent-error">You must agree to the Cookie Policy to create an account.</p>
+
+        <button type="submit" class="btn-signup" id="submit-btn">Get Started</button>
+    </form>
+
+    <div class="footer-links">
+        <p>Already have an account? <a href="{% url 'login' %}" style="color: #28a745; font-weight: bold;">Log In</a></p>
+    </div>
+</div>
+
+<script>
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    const message = document.getElementById('password-message');
+    const submitBtn = document.getElementById('submit-btn');
+
+    function validatePasswords() {
+        if (confirmPassword.value === "") {
+            message.style.display = "none";
+            confirmPassword.classList.remove('mismatch');
+            submitBtn.disabled = false;
+            return;
+        }
+
+        if (password.value === confirmPassword.value) {
+            message.textContent = "Passwords match";
+            message.style.color = "#28a745";
+            message.style.display = "block";
+            confirmPassword.classList.remove('mismatch');
+            submitBtn.disabled = false;
+        } else {
+            message.textContent = "Passwords do not match";
+            message.style.color = "#dc3545";
+            message.style.display = "block";
+            confirmPassword.classList.add('mismatch');
+            submitBtn.disabled = true;
+        }
+    }
+
+    password.addEventListener('keyup', validatePasswords);
+    confirmPassword.addEventListener('keyup', validatePasswords);
+
+    const cookieConsent = document.getElementById('cookie_consent');
+    const consentError = document.getElementById('consent-error');
+    const signupForm = document.getElementById('signup-form');
+
+    cookieConsent.addEventListener('change', function () {
+        if (this.checked) {
+            consentError.style.display = 'none';
+        }
+    });
+
+    signupForm.addEventListener('submit', function (e) {
+        if (!cookieConsent.checked) {
+            e.preventDefault();
+            consentError.style.display = 'block';
+            cookieConsent.focus();
+        }
+    });
+</script>
+{% endblock %}

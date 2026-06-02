@@ -1,0 +1,16 @@
+image: python:3.11
+
+stages:
+  - test
+
+before_script:
+  # Install dependencies
+  - pip install --upgrade pip
+  - pip install -r requirements.txt
+  # Optional: Run migrations to ensure your DB schema is valid
+  - python manage.py migrate
+
+run_tests:
+  stage: test
+  script:
+    - python manage.py test

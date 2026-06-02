@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* 1. Ensure the wrapper takes up the full width of its parent */
+    .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%; 
+        min-height: 80vh;
+        padding: 40px 20px;
+        box-sizing: border-box; /* Prevents padding from adding to width */
+    }
+
+    /* 2. The card now uses margin: auto as a safety fallback */
+    .auth-card {
+        background: #ffffff;
+        max-width: 420px;
+        width: 100%;
+        margin: 0 auto; /* This forces horizontal centering if flex fails */
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e1e4e8;
+        box-sizing: border-box;
+    }
+
+    /* --- Remaining styles stay the same for logic/design --- */
+    .auth-card h2 {
+        margin-top: 0;
+        font-size: 1.5rem;
+        color: #1a1f36;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-align: center; /* Centering the text looks better on mobile */
+    }
+
+    .auth-card p {
+        color: #4f566b;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #1a1f36;
+        margin-bottom: 8px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: 1px solid #dcdfe4;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #635bff;
+        box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.1);
+    }
+
+    .btn-reset {
+        width: 100%;
+        background-color: #635bff;
+        color: white;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-reset:hover {
+        background-color: #453df5;
+    }
+
+    .messages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    .messages li {
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+
+    .messages li.error {
+        background-color: #fff1f0;
+        color: #d93025;
+        border: 1px solid #fad2cf;
+    }
+
+    .messages li.info, .messages li.success {
+        background-color: #f0f7ff;
+        color: #0061d5;
+        border: 1px solid #d1e9ff;
+    }
+
+    .back-to-login {
+        display: block;
+        text-align: center;
+        margin-top: 25px;
+        font-size: 0.875rem;
+        color: #635bff;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .back-to-login:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Reset Password</h2>
+        <p>Enter your email address and we'll send you a 6-digit verification code to reset your password.</p>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="POST" action="{% url 'request_password_reset' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="e.g. alex@example.com" autocomplete="email">
+            </div>
+            
+            <button type="submit" class="btn-reset">Send Reset Code</button>
+        </form>
+        
+        <a href="{% url 'login' %}" class="back-to-login">← Back to Login</a>
+    </div>
+</div>
+{% endblock %}

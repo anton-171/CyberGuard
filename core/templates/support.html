@@ -1,0 +1,583 @@
+{% extends 'base.html' %}
+
+{% block title %}Security Support Hub{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --brand-green: #28b79d;
+        --brand-dark: #0f172a;
+        --soft-bg: #f8fafc;
+        --text-slate: #475569;
+        --accent-emerald: #10b981;
+        --glass: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Resetting base layout to ensure the hub fills the screen nicely */
+    html, body {
+        height: auto !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        margin: 0;
+        padding: 0;
+        background-color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: var(--brand-dark);
+        scroll-behavior: smooth;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-content-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        position: relative;
+    }
+
+    /* subtle gradient to keep it professional but not boring */
+    .hero-wrapper {
+        width: 100%;
+        padding: 160px 5% 120px;
+        background: radial-gradient(circle at 0% 0%, #f0fdfa 0%, transparent 50%),
+                    radial-gradient(circle at 100% 100%, #f1f5f9 0%, transparent 50%);
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .badge {
+        background: #ccfbf1;
+        color: #115e59;
+        padding: 10px 22px;
+        border-radius: 100px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        display: inline-block;
+        margin-bottom: 24px;
+    }
+
+    h1 {
+        font-size: clamp(40px, 5vw, 64px);
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        margin: 0 0 25px 0;
+        line-height: 1.1;
+    }
+
+    .hero-p {
+        font-size: 20px;
+        color: var(--text-slate);
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .hub-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: -60px auto 0;
+        padding: 0 5% 120px;
+        box-sizing: border-box;
+    }
+
+    /* The Glass card effect for the main container */
+    .page-card {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 40px;
+        padding: 80px 60px;
+        box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .topic-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 24px;
+        margin-bottom: 80px;
+    }
+
+    /* Interactive cards for different security modules */
+    .topic-card {
+        padding: 40px;
+        background: #ffffff;
+        border: 1px solid #edf2f7;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .topic-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--brand-green);
+        box-shadow: 0 25px 50px -12px rgba(40, 183, 157, 0.15);
+    }
+
+    .topic-card h3 { font-size: 26px; font-weight: 800; margin: 0 0 15px 0; }
+
+    .card-footer {
+        margin-top: 30px;
+        font-weight: 800;
+        font-size: 13px;
+        color: var(--brand-green);
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .quiz-view { max-width: 900px; margin: 0 auto; text-align: left; }
+
+    .alert-box {
+        background: #fff5f5;
+        border: 1px solid #feb2b2;
+        border-radius: 24px;
+        padding: 30px;
+        margin: 40px 0;
+        color: #9b2c2c;
+    }
+
+    /* Checklist items styling */
+    .checklist-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 25px;
+        background: #ffffff;
+        border: 2px solid #f1f5f9;
+        border-radius: 24px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        user-select: none;
+    }
+
+    .checklist-step:hover { 
+        border-color: var(--brand-green); 
+        background: #f0fdfa; 
+        transform: scale(1.01);
+    }
+
+    .checklist-step:active {
+        transform: scale(0.99);
+    }
+
+    .checklist-step input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        accent-color: var(--brand-green);
+        margin-top: 4px;
+        cursor: pointer;
+        pointer-events: none; /* Clicking the whole label toggles the checkbox instead of just the tiny box */
+    }
+
+    .step-content { flex-grow: 1; pointer-events: none; }
+    .step-title { font-weight: 800; font-size: 18px; margin-bottom: 4px; display: block; }
+    .step-desc { font-size: 14px; color: var(--text-slate); font-weight: 500; line-height: 1.5; }
+
+    /* Dark section for the monthly health check highlight */
+    .health-check-section {
+        background: var(--brand-dark);
+        border-radius: 35px;
+        padding: 60px;
+        color: white;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        text-align: left;
+    }
+
+    .health-list { list-style: none; padding: 0; margin: 0; }
+    .health-list li { margin-bottom: 20px; display: flex; gap: 15px; align-items: flex-start; font-weight: 500; color: #94a3b8; }
+    .health-list li b { color: white; }
+    .check-icon { color: var(--brand-green); font-weight: 900; }
+
+    .action-btn {
+        background: var(--brand-green);
+        color: white;
+        border: none;
+        padding: 24px 60px;
+        border-radius: 20px;
+        font-weight: 800;
+        font-size: 18px;
+        cursor: pointer;
+        width: 100%;
+        transition: opacity 0.2s;
+    }
+
+    .action-btn:hover { opacity: 0.9; }
+
+    /* Report output styling */
+    .copy-btn-dummy {
+        background: #f0fdfa;
+        border: 2px dashed var(--brand-green);
+        border-radius: 20px;
+        padding: 20px;
+        margin-top: 30px;
+        font-weight: 700;
+        color: #115e59;
+        width: 100%;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 16px;
+        transition: all 0.2s ease;
+    }
+
+    .copy-btn-dummy:hover {
+        background: #ccfbf1;
+        transform: scale(1.01);
+    }
+
+    .summary-output {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 25px;
+        margin-top: 15px;
+        font-family: monospace;
+        white-space: pre-wrap;
+        color: var(--brand-dark);
+        font-size: 13px;
+        display: none;
+        line-height: 1.6;
+    }
+
+    .secondary-btn {
+        background: transparent;
+        color: var(--brand-green);
+        border: 2px solid var(--brand-green);
+        padding: 15px 40px;
+        border-radius: 20px;
+        font-weight: 800;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: all 0.2s;
+    }
+
+    .secondary-btn:hover { background: var(--brand-green); color: white; }
+
+    /* Mobile responsiveness */
+    @media (max-width: 900px) {
+        .health-check-section { grid-template-columns: 1fr; padding: 40px; }
+        .page-card { padding: 40px 25px; }
+    }
+</style>
+
+<div class="main-content-wrapper">
+    <div class="hero-wrapper">
+        <div class="hero-content">
+            <span class="badge">Response & Recovery</span>
+            <h1>Security <span style="color: var(--brand-green)">Support Hub.</span></h1>
+            <p class="hero-p">Immediate action protocols for active threats and long-term security maintenance.</p>
+        </div>
+    </div>
+
+    <div class="hub-container">
+        <div class="page-card">
+            
+            <div id="view-menu">
+                <div class="topic-grid" id="topic-grid"></div>
+
+                <div class="health-check-section">
+                    <div>
+                        <h3 style="font-size: 32px; font-weight: 800; margin-bottom: 20px;">Monthly Health Check</h3>
+                        <p style="color: #94a3b8; margin-bottom: 30px; font-size: 18px;">Don't wait for a breach. Run through this checklist once a month to ensure your digital perimeter is secure.</p>
+                        <ul class="health-list">
+                            <li><span class="check-icon">✓</span> <div><b>Audit Logins:</b> Check 'Recent Activity' on your main accounts.</div></li>
+                            <li><span class="check-icon">✓</span> <div><b>Update Software:</b> Ensure OS and Browser are on the latest versions.</div></li>
+                            <li><span class="check-icon">✓</span> <div><b>Review Apps:</b> Remove third-party app permissions you no longer use.</div></li>
+                        </ul>
+                        <button onclick="showChecklist()" class="action-btn" style="margin-top: 30px; width: auto; padding: 18px 40px;">Complete Monthly Checklist</button>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="margin-top:0; color:var(--brand-green);">Pro-Tip</h4>
+                        <p style="margin-bottom:0; line-height:1.6;">90% of successful breaches are caused by outdated software or reused passwords. Using a Password Manager is the single most effective thing you can do today.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-quiz" class="quiz-view" style="display: none;">
+                <div onclick="showMenu()" style="cursor:pointer; color:var(--text-slate); font-weight:800; font-size:14px; margin-bottom:40px; display:inline-block;">← RETURN TO HUB</div>
+                
+                <span id="module-label" style="color:var(--brand-green); font-weight:800; font-size:12px; text-transform:uppercase; letter-spacing:2px;">Incident Protocol</span>
+                <h2 id="active-title" style="font-size:42px; font-weight:800; margin: 10px 0 40px;">Module Name</h2>
+                
+                <div class="alert-box">
+                    <div style="font-weight: 800; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 10px;">🚨 Priority Emergency Action</div>
+                    <div id="hint-text" style="font-size: 18px; font-weight: 600; line-height: 1.5;"></div>
+                </div>
+
+                <p style="font-weight: 800; color: var(--brand-dark); margin-bottom: 15px;">STEP-BY-STEP CHECKLIST:</p>
+                <div id="options-list" style="margin-bottom: 60px;"></div>
+
+                <div style="background: var(--brand-dark); border-radius: 30px; padding: 50px; color: white; text-align: center;">
+                    <h4 style="color: var(--brand-green); margin-top:0; text-transform: uppercase; letter-spacing: 1px;">Prevention Strategy</h4>
+                    <p id="strategy-text" style="font-size: 18px; color: #94a3b8; line-height: 1.6; margin-bottom: 30px;"></p>
+                    
+                    <button onclick="generateSummary()" class="action-btn">Analyze Results & Generate Report</button>
+                    <button onclick="showMenu()" class="secondary-btn">Close Without Report</button>
+                    
+                    <div id="summary-container" style="display:none;">
+                        <button onclick="sendReportToAI()" class="copy-btn-dummy">Send report to AI Support Agent ➔</button>
+                        <div id="summary-box" class="summary-output"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-checklist" class="quiz-view" style="display: none;">
+                <div onclick="showMenu()" style="cursor:pointer; color:var(--text-slate); font-weight:800; font-size:14px; margin-bottom:40px; display:inline-block;">← RETURN TO HUB</div>
+                <h2 style="font-size:42px; font-weight:800; margin: 10px 0 30px;">Monthly Security Checklist</h2>
+                <div id="monthly-items-container">
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Review Activity</span><span class="step-desc">Check 'Recent Activity' on Google/Microsoft/Apple accounts.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Software Updates</span><span class="step-desc">Check for OS updates on all mobile devices and computers.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">App Audit</span><span class="step-desc">Audit and remove authorized third-party apps in social settings.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Password Audit</span><span class="step-desc">Run a 'Security Challenge' in your Password Manager for reused keys.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">MFA Verification</span><span class="step-desc">Ensure MFA is still active on banking and primary email accounts.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Backup Recovery</span><span class="step-desc">Verify your cloud or physical backups are syncing correctly.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Recovery Codes</span><span class="step-desc">Confirm you still have access to your printed/offline emergency codes.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Browser Hygiene</span><span class="step-desc">Clear your browser cache and remove unused extensions.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Device Scan</span><span class="step-desc">Run a full antivirus/malware scan on your primary work machine.</span></div>
+                    </label>
+                    <label class="checklist-step">
+                        <input type="checkbox">
+                        <div class="step-content"><span class="step-title">Bank Alerts</span><span class="step-desc">Review your transaction threshold alerts in your banking app.</span></div>
+                    </label>
+                </div>
+                <button onclick="showMenu()" class="action-btn" style="margin-top:30px;">Finish Monthly Audit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Content library: kept this separate from logic so it's easy to add new modules as the app develops 
+const library = {
+    "Phishing Response": {
+        desc: "Immediate recovery for credential theft or malicious link interaction.",
+        emergency: "Disconnect your device from the internet (Wi-Fi/Ethernet) immediately.",
+        steps: [
+            { t: "Isolation", d: "Disconnect the device to stop data exfiltration and command-and-control communication." },
+            { t: "Credential Reset", d: "Change the password for the compromised account using a different, clean device." },
+            { t: "Revoke Sessions", d: "Force 'Sign out of all devices' in the account security settings to kill the attacker's access." },
+            { t: "Threat Analysis", d: "Forward the phishing email to your internal IT team." },
+            { t: "Malware Scrub", d: "Run a full offline boot scan using reputable antivirus to find hidden persistence scripts." },
+            { t: "Financial Freeze", d: "If banking credentials were involved, place a 'Fraud Alert' on your credit file immediately." },
+            { t: "Audit Delegations", d: "Check your email settings for 'Automatic Forwarding' rules created by the attacker." }
+        ],
+        strategy: "Phishing-resistant MFA (like YubiKeys) is the only defense that cannot be fooled by fake websites."
+    },
+    "Deep Fake Recovery": {
+        desc: "Protocol for AI voice cloning and digital impersonation fraud.",
+        emergency: "Cease communication. Do not confirm any personal facts or biometric secrets.",
+        steps: [
+            { t: "Voice/Video Cutoff", d: "End the call immediately. AI bots often need longer durations to gather more data." },
+            { t: "Out-of-Band Verification", d: "Call the person back on a known, pre-saved contact number (not 'Redial')." },
+            { t: "Identify Challenge", d: "If unsure, ask for a 'Shared Secret' (e.g., 'What was the name of the cafe we met at in 2019?')." },
+            { t: "Biometric Safeguard", d: "If you spoke for long, assume your voice has been cloned; alert family of this risk." },
+            { t: "Platform Reporting", d: "Report the account to the platform (WhatsApp/Teams/Zoom) to trigger an IP block." },
+            { t: "Metadata Preservation", d: "Take a screen recording of the interaction; do not delete the original file for forensics." }
+        ],
+        strategy: "Establish a 'Safe Word' with family members to verify high-stakes requests during emergencies."
+    },
+    "Banking Security": {
+        desc: "Protocol for unauthorized transactions or card cloning.",
+        emergency: "Freeze your primary card in your mobile app before calling customer support.",
+        steps: [
+            { t: "Digital Lock", d: "Use the 'Freeze Card' or 'Block' toggle in your banking app immediately." },
+            { t: "Official Channel", d: "Call the number on the back of your physical card, not a number provided in a text." },
+            { t: "Transaction Audit", d: "List all suspicious charges, including small '$0.00' or '$1.00' authorization tests." },
+            { t: "Dispute Filing", d: "Formally dispute the charges through the bank's fraud portal to protect your liability." },
+            { t: "Token Replacement", d: "Request a new card with a new CVV and 16-digit number; update all 'Autopay' services." },
+            { t: "Limit Adjustment", d: "Lower your 'Daily Transfer Limit' until the security investigation is concluded." },
+            { t: "MFA Migration", d: "If using SMS for banking alerts, move to an Authenticator App to prevent SIM-swapping." }
+        ],
+        strategy: "Use Virtual Single-Use cards for online shopping to keep your main account number off the web."
+    },
+    "Authentication Breach": {
+        desc: "Procedures for MFA fatigue attacks and session hijacking.",
+        emergency: "Reject all pending MFA prompts and change your password via a secure browser.",
+        steps: [
+            { t: "Deny Prompts", d: "Ignore and decline all unexpected 'Are you trying to log in?' notifications." },
+            { t: "Password Overhaul", d: "Change your master password; the attacker likely already has your current one." },
+            { t: "Trust Reset", d: "Clear 'Trusted Devices' in account settings to require MFA on all subsequent logins." },
+            { t: "Key Regeneration", d: "Download fresh Recovery Codes and invalidate the old ones immediately." },
+            { t: "Authenticator Sync", d: "If using cloud-synced authenticators, ensure no new devices were added to the sync list." },
+            { t: "Profile Verification", d: "Check your 'Recovery Phone Number' hasn't been changed to a hacker's number." }
+        ],
+        strategy: "Enable 'Number Matching' in MFA settings to prevent accidental approvals during fatigue attacks."
+    },
+    "Password Leak Response": {
+        desc: "Guidance for data found on the dark web or in corporate breaches.",
+        emergency: "Change your Email and Banking passwords first; they are the keys to the rest of your digital life.",
+        steps: [
+            { t: "Priority Pivot", d: "Focus on your 'Primary Email'—if a hacker has this, they can reset every other account." },
+            { t: "Manager Audit", d: "Use your Password Manager’s 'Security Challenge' to find every account using that leaked password." },
+            { t: "Unique Rotation", d: "Change every affected account to a 20+ character random string. No exceptions." },
+            { t: "Browser Hygiene", d: "Clear your browser cache and saved 'Autofill' passwords which might be synced to the leak." },
+            { t: "Dark Web Monitor", d: "Enroll in 'Have I Been Pwned' to get alerts the moment your data appears in new breaches." },
+            { t: "Security Questions", d: "Change answers to 'fake' information (e.g., Mother's maiden name: 'Jupiter-99-Blue')." }
+        ],
+        strategy: "Never use the same password twice. Use a dedicated vault to manage 100+ unique identities."
+    },
+    "Device & Sensor Safety": {
+        desc: "Protecting biometric data and hardware integrity.",
+        emergency: "Place device in 'Lockdown Mode' or restart it to force a PIN requirement over biometrics.",
+        steps: [
+            { t: "Lockdown Activation", d: "Trigger the OS 'Emergency' mode which temporarily disables FaceID/TouchID." },
+            { t: "Accessory Purge", d: "Unpair all Bluetooth devices (Watch/Buds) that might keep the phone unlocked via 'Smart Lock'." },
+            { t: "Biometric Reset", d: "If your face/fingerprint data is suspect, delete all profiles and re-enroll in a private room." },
+            { t: "Passcode Hardening", d: "Switch from a 4-digit PIN to a 6-digit alphanumeric passphrase." },
+            { t: "Attention Awareness", d: "Ensure 'Require Attention' is ON so the phone won't unlock while you are asleep." },
+            { t: "Remote Wipe Prep", d: "Verify 'Find My' is active and you know your cloud password for a quick remote wipe." }
+        ],
+        strategy: "Restart your phone daily. This clears the memory of many types of non-persistent spyware."
+    }
+};
+
+// Build the grid UI based on the library keys
+function initHub() {
+    const grid = document.getElementById('topic-grid');
+    grid.innerHTML = '';
+    Object.keys(library).forEach(topic => {
+        const card = document.createElement('div');
+        card.className = 'topic-card';
+        card.innerHTML = `<div><h3>${topic}</h3><p>${library[topic].desc}</p></div><div class="card-footer">OPEN PROTOCOL →</div>`;
+        card.onclick = () => { loadSupport(topic); };
+        grid.appendChild(card);
+    });
+}
+
+// Switches view to a specific security module
+function loadSupport(name) {
+    const data = library[name];
+    document.getElementById('view-menu').style.display = 'none';
+    document.getElementById('view-quiz').style.display = 'block';
+    document.getElementById('view-checklist').style.display = 'none';
+    
+    document.getElementById('active-title').innerText = name;
+    document.getElementById('hint-text').innerText = data.emergency;
+    document.getElementById('strategy-text').innerText = data.strategy;
+    
+    const list = document.getElementById('options-list');
+    list.innerHTML = '';
+    data.steps.forEach((step, i) => {
+        const label = document.createElement('label');
+        label.className = 'checklist-step';
+        label.innerHTML = `
+            <input type="checkbox" class="step-check" data-title="${step.t}">
+            <div class="step-content">
+                <span class="step-title">${step.t}</span>
+                <span class="step-desc">${step.d}</span>
+            </div>
+        `;
+        list.appendChild(label);
+    });
+    
+    // Reset report visibility when entering a new module
+    document.getElementById('summary-container').style.display = 'none';
+    document.getElementById('summary-box').style.display = 'none';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Parses the checkboxes and creates a Field Report for the AI agent
+function generateSummary() {
+    const title = document.getElementById('active-title').innerText;
+    const emergency = document.getElementById('hint-text').innerText;
+    const checks = document.querySelectorAll('.step-check');
+    
+    let completed = [];
+    let pending = [];
+
+    checks.forEach(c => {
+        if (c.checked) completed.push(c.getAttribute('data-title'));
+        else pending.push(c.getAttribute('data-title'));
+    });
+
+    let summaryText = `[CYBER-INCIDENT FIELD REPORT]\n`;
+    summaryText += `DATE: ${new Date().toLocaleDateString()} | STATUS: ${pending.length === 0 ? 'CLEARED' : 'ACTION REQUIRED'}\n`;
+    summaryText += `MODULE: ${title}\n`;
+    summaryText += `IMMEDIATE ACTION TAKEN: ${emergency}\n`;
+    summaryText += `------------------------------------\n`;
+    
+    if (completed.length > 0) {
+        summaryText += `✅ PROTOCOLS SECURED:\n`;
+        completed.forEach(item => summaryText += `+ ${item}\n`);
+    }
+
+    if (pending.length > 0) {
+        summaryText += `\n🚨 CRITICAL GAPS (User requires assistance with these):\n`;
+        pending.forEach(item => summaryText += `! PENDING: ${item}\n`);
+        summaryText += `\nRECOMMENDATION: Agent should guide user through the ! items above immediately.`;
+    } else {
+        summaryText += `\n🎉 ALL PROTOCOLS COMPLETED. USER IS SECURE.`;
+    }
+
+    const box = document.getElementById('summary-box');
+    box.innerText = summaryText;
+    box.style.display = 'block';
+    document.getElementById('summary-container').style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Navigation helpers (accessibility in mind)
+function showMenu() {
+    document.getElementById('view-menu').style.display = 'block';
+    document.getElementById('view-quiz').style.display = 'none';
+    document.getElementById('view-checklist').style.display = 'none';
+}
+
+function showChecklist() {
+    document.getElementById('view-menu').style.display = 'none';
+    document.getElementById('view-checklist').style.display = 'block';
+}
+
+// Hands off the report data to the index page for the AI to process
+function sendReportToAI() {
+    const reportText = document.getElementById('summary-box').innerText;
+    sessionStorage.setItem('autofill_scam', reportText);
+    window.location.href = "{% url 'index' %}";
+}
+
+initHub();
+</script>
+{% endblock %}
